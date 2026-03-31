@@ -7,6 +7,7 @@ import Admin from "./pages/admin";
 import Precollect from "./pages/precollect";
 import CampaignAnalytics from "./pages/campaignAnalytics";
 import Reports from "./pages/reports";
+import Home from "./pages/home";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
       <Route path="Precollect" element={<Precollect/>} />
       <Route path="CampaignAnalytics" element={<CampaignAnalytics/>} />
       <Route path="Reports" element={<Reports/>} />
+      <Route path="Home" element={<Home/>} />
     </Routes>
   );
 }
