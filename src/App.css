@@ -22,6 +22,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 22px 70px;
+  position: relative;     
+  z-index: 10000;         
+  overflow: visible; 
 }
 
 .logo {
@@ -388,6 +391,7 @@
 .cta,
 .footer {
   width: 100%;
+  z-index: 1; 
 }
 
 /* Keep inner content visually same, centered */
@@ -419,6 +423,7 @@
   width: 260px;
   height: auto;
   object-fit: contain;
+  pointer-events: none;
 }
 body {
   min-height: 100vh;
@@ -444,7 +449,7 @@ body {
   border-radius: 12px;
   min-width: 170px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  z-index: 999;
+  z-index: 99999;
 }
 
 .solutions-dropdown li {

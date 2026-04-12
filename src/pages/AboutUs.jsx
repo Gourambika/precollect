@@ -21,15 +21,12 @@ function AboutUs() {
         <div className="logo">Logo</div>
 
         <ul className="nav-links">
-          <li><Link to="/">Home</Link></li>
+          <li>
+  <Link to="/">Home</Link>
+</li>
           <li><Link to="/platform">Platform</Link></li>
-          <li
-  className="solutions-item"
-  onClick={() => setShowSolutions(!showSolutions)}
->
-  Solutions 
-
-  {showSolutions && (
+          <li className="solutions-item" onClick={() => setShowSolutions(!showSolutions)}>
+            Solutions {showSolutions && (
     <ul className="solutions-dropdown">
       <li>Prehire</li>
       <li><Link to="/precollect" className="solutions-link">Precollect</Link></li>

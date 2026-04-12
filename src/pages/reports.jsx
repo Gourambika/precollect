@@ -1,8 +1,10 @@
 import React from "react";
 import "./reports.css";
 import { FiSearch, FiBell, FiUser } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
 const Reports = () => {
+  const navigate = useNavigate();
   const campaigns = [
     {
       name: "S3 Overdue Recovery",
@@ -52,17 +54,21 @@ const Reports = () => {
       <aside className="sidebar">
         <div className="logo">Precollect</div>
 
-        <ul className="menu">
-          <li>User Management</li>
-          <li>Communication Setting</li>
-          <li>Upload Borrower List</li>
-          <li>Accounts</li>
-          <li>Collection Strategy</li>
-          <li>Campaign Analytics</li>
-          <li className="active">Reports</li>
-          <li>Borrower List</li>
-          <li>Site Visit</li>
-        </ul>
+       <nav>
+          <a>User Management</a>
+          <a>Communication Setting</a>
+          <a>Upload Borrower List</a>
+          <a onClick={() => navigate("/precollect")}>
+              Accounts
+          </a>
+          <a>Collection Strategy</a>
+          <a onClick={() => navigate("/campaignAnalytics")}>
+              Campaign Analytics
+          </a>
+          <a className="active">Reports</a>
+          <a>Borrower List</a>
+          <a>Site Visit</a>
+        </nav>
 
         <div className="bottom-section">
           <div>Setting</div>

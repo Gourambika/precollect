@@ -1,6 +1,7 @@
 import "./campaignAnalytics.css";
 import { FiUsers, FiSettings, FiUpload, FiFileText, FiFolder, FiBarChart2, FiBookOpen, FiMapPin } from "react-icons/fi";
 import { AiOutlineDownload } from "react-icons/ai";
+import { useNavigate } from "react-router-dom";
 import {
   BarChart,
   Bar,
@@ -14,6 +15,7 @@ import {
 } from "recharts";
 
 const CampaignAnalytics = () => {
+  const navigate = useNavigate();
   return (
     <div className="campaign-wrapper">
 
@@ -21,21 +23,21 @@ const CampaignAnalytics = () => {
       <div className="sidebar">
         <h2 className="logo">Precollect</h2>
 
-        <ul className="menu">
-          <li><FiUsers /> User Management</li>
-          <li><FiSettings /> Communication Setting</li>
-          <li><FiUpload /> Upload Borrower List</li>
-          <li><FiFileText /> Accounts</li>
-          <li><FiFolder /> Collection Strategy</li>
-
-          <li className="active">
-            <FiBarChart2 /> Campaign Analytics
-          </li>
-
-          <li><FiBookOpen /> Reports</li>
-          <li><FiFileText /> Borrower List</li>
-          <li><FiMapPin /> Site Visit</li>
-        </ul>
+        <nav>
+          <a>User Management</a>
+          <a>Communication Setting</a>
+          <a>Upload Borrower List</a>
+          <a onClick={() => navigate("/precollect")}>
+              Accounts
+          </a>
+          <a>Collection Strategy</a>
+          <a className="active">Campaign Analytics</a>
+          <a onClick={() => navigate("/reports")}>
+              Reports
+          </a>
+          <a>Borrower List</a>
+          <a>Site Visit</a>
+        </nav>
 
         <div className="bottom">
           <p>⚙ Setting</p>

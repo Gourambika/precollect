@@ -1,4 +1,3 @@
-import React from "react";
 import "./home.css";
 
 // ===== IMPORT IMAGES =====
@@ -15,9 +14,13 @@ import icon3 from "../assets/icon3.png";
 import icon4 from "../assets/icon4.png";
 import icon5 from "../assets/icon5.png";
 import about1 from "../assets/about1.png";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 
 const Home = () => {
+  const navigate = useNavigate();
+  const [showDropdown, setShowDropdown] = useState(false);
   return (
     <div className="home">
 
@@ -28,13 +31,37 @@ const Home = () => {
         <nav className="nav-links">
           <a className="active">Home</a>
           <a>Platform</a>
-          <a>Solutions</a>
+          <div className="dropdown">
+      <span
+        className="nav-link"
+        onClick={() => setShowDropdown(!showDropdown)}
+      >
+        Solutions
+      </span>
+
+      {showDropdown && (
+        <div className="dropdown-menu">
+          <p>PreHire</p>
+     <p
+  onClick={(e) => {
+    e.stopPropagation();
+    console.log("CLICKED");        // should print
+    navigate("/precollect");       // navigation
+    setShowDropdown(false);
+  }}
+>
+  PreCollect
+</p>
+          <p>PreSecure</p>
+          <p>PreSchedule</p>
+        </div>
+      )}
+    </div>
           <a>Contact Us</a>
-          <a>Why Us</a>
-        </nav>
+          <a onClick={() => navigate("/AboutUs")} className="nav-link">Why Us</a></nav>
 
         <div className="nav-right">
-          <span>Sign up</span>
+          <span onClick={() => navigate("/signup")} className="nav-link">Sign up</span>
           <button className="demo-btn small">Request a Demo</button>
         </div>
       </header>

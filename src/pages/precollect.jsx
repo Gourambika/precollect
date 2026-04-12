@@ -17,11 +17,8 @@ export default function Precollect() {
           <a>Upload Borrower List</a>
           <a className="active">Accounts</a>
           <a>Collection Strategy</a>
-          <li onClick={() => navigate("/campaignAnalytics")}>
-              Campaign Analytics
-          </li>
-
-          <a>Reports</a>
+          <a onClick={() => navigate("/campaignAnalytics")}>Campaign Analytics</a>
+          <a onClick={() => navigate("/reports")}>Reports</a>
           <a>Borrower List</a>
           <a>Site Visit</a>
         </nav>
